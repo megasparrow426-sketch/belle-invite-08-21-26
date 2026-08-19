@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An Invitation for Belle</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;min-height:100vh;background:#f7e8ee;display:flex;justify-content:center;align-items:center;overflow:hidden;padding:20px}
+.card{width:100%;max-width:420px;background:white;padding:40px 25px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+h1{font-size:32px;margin-bottom:15px;color:#333}
+h2{font-size:21px;margin-bottom:25px;color:#555;font-weight:normal}
+.details{background:#fceff3;padding:18px;border-radius:12px;margin-bottom:25px;line-height:1.8;color:#444}
+.buttons{position:relative;height:70px;display:flex;justify-content:center;gap:20px;align-items:center}
+button{border:none;padding:13px 30px;font-size:17px;border-radius:10px;cursor:pointer}
+#yesBtn{background:#e88ca8;color:white}
+#yesBtn:hover{transform:scale(1.08)}
+#noBtn{background:#555;color:white;position:relative}
+#result{display:none}
+.thankyou{font-size:26px;color:#333;margin-bottom:15px}
+.see-you{font-size:18px;color:#666;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="card">
+<div id="inviteContent">
+<h1>Hey Belle! 👋</h1>
+<h2>I have an invitation for you 😅</h2>
+<div class="details">
+🍿 <b>Spider-Man: Brand New Day</b><br>
+📍 SM Sto. Tomas<br>
+📅 August 21, 2026<br>
+🚗 I'll pick you up<br>
+☔ Don't worry if it rains, I'll bring an umbrella
+</div>
+<h2>So... are you in? 😌</h2>
+<div class="buttons">
+<button id="yesBtn">YES 😄</button>
+<button id="noBtn">NO 😅</button>
+</div>
+</div>
+<div id="result">
+<div class="thankyou">YAY! Thank you 😭😂</div>
+<div class="see-you">See you tomorrow, Belle! 🍿🕷️<br>I'll pick you up. Don't forget! 😌</div>
+</div>
+</div>
+<script>
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const inviteContent=document.getElementById("inviteContent");
+const result=document.getElementById("result");
+
+function moveNoButton(){
+ const padding=20;
+ const maxX=Math.max(padding,window.innerWidth-noBtn.offsetWidth-padding);
+ const maxY=Math.max(padding,window.innerHeight-noBtn.offsetHeight-padding);
+ const x=padding+Math.random()*(maxX-padding);
+ const y=padding+Math.random()*(maxY-padding);
+ noBtn.style.position="fixed";
+ noBtn.style.left=x+"px";
+ noBtn.style.top=y+"px";
+ noBtn.style.zIndex=10;
+}
+noBtn.addEventListener("mouseenter",moveNoButton);
+noBtn.addEventListener("touchstart",e=>{e.preventDefault();moveNoButton();},{passive:false});
+yesBtn.addEventListener("click",()=>{inviteContent.style.display="none";result.style.display="block";});
+</script>
+</body>
+</html>
